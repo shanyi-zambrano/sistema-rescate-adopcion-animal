@@ -2,75 +2,176 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
     <title>Reportar animal rescatado</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f1f7f2;
+        }
+
+        header {
+            background-color: #198754;
+            color: white;
+            padding: 35px 15px;
+            text-align: center;
+        }
+
+        footer {
+            background-color: #198754;
+            color: white;
+            text-align: center;
+            padding: 18px;
+            margin-top: 40px;
+        }
+
+        .card {
+            border: none;
+            border-radius: 12px;
+        }
+    </style>
 </head>
+
 <body>
 
     <header>
-        <h1>Registro de animales rescatados</h1>
-        <p>Formulario para registrar nuevos casos de rescate.</p>
+        <h1>Sistema de Rescate y Adopción Animal</h1>
+        <p class="mb-0">Formulario para registrar nuevos casos de rescate</p>
     </header>
 
-    <nav>
-        <ul>
-            <li><a href="index.html">Inicio</a></li>
-            <li><a href="reportar.html">Reportar animal</a></li>
-            <li><a href="rescates.html">Lista de rescates</a></li>
-        </ul>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Rescate Animal</a>
+
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="reportar.html">Reportar animal</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="rescates.html">Lista de rescates</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
     </nav>
 
-    <main>
-        <section>
-            <h2>Formulario de rescate</h2>
+    <main class="container my-5">
 
-            <article>
-                <form action="#" method="post">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
 
-                    <label for="nombre">Nombre provisional del animal:</label>
-                    <input type="text" id="nombre" name="nombre" required>
+                <div class="card shadow-sm">
+                    <div class="card-body p-4">
 
-                    <br><br>
+                        <h2 class="text-success mb-3">
+                            Formulario de rescate
+                        </h2>
 
-                    <label for="categoria">Categoría:</label>
-                    <select id="categoria" name="categoria" required>
-                        <option value="">Seleccione una categoría</option>
-                        <option value="perros">Perros</option>
-                        <option value="gatos">Gatos</option>
-                        <option value="fauna-silvestre">Fauna Silvestre</option>
-                    </select>
+                        <p class="text-secondary">
+                            Complete los datos del animal encontrado.
+                        </p>
 
-                    <br><br>
+                        <form action="#" method="post">
 
-                    <p>Urgencia del rescate:</p>
+                            <div class="mb-3">
+                                <label for="nombre" class="form-label">
+                                    Nombre provisional del animal:
+                                </label>
+                                <input type="text" class="form-control"
+                                    id="nombre" name="nombre" required>
+                            </div>
 
-                    <input type="radio" id="alta" name="urgencia" value="Alta" required>
-                    <label for="alta">Alta</label>
+                            <div class="mb-3">
+                                <label for="categoria" class="form-label">
+                                    Categoría:
+                                </label>
 
-                    <input type="radio" id="media" name="urgencia" value="Media">
-                    <label for="media">Media</label>
+                                <select class="form-select" id="categoria"
+                                    name="categoria" required>
+                                    <option value="">Seleccione una categoría</option>
+                                    <option value="perros">Perros</option>
+                                    <option value="gatos">Gatos</option>
+                                    <option value="fauna-silvestre">Fauna Silvestre</option>
+                                </select>
+                            </div>
 
-                    <input type="radio" id="baja" name="urgencia" value="Baja">
-                    <label for="baja">Baja</label>
+                            <div class="mb-3">
+                                <label class="form-label">
+                                    Urgencia del rescate:
+                                </label>
 
-                    <br><br>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio"
+                                        id="alta" name="urgencia" value="Alta" required>
+                                    <label class="form-check-label" for="alta">
+                                        Alta
+                                    </label>
+                                </div>
 
-                    <label for="descripcion">Descripción del estado en que fue encontrado:</label>
-                    <br>
-                    <textarea id="descripcion" name="descripcion" rows="5" cols="40" required></textarea>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio"
+                                        id="media" name="urgencia" value="Media">
+                                    <label class="form-check-label" for="media">
+                                        Media
+                                    </label>
+                                </div>
 
-                    <br><br>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio"
+                                        id="baja" name="urgencia" value="Baja">
+                                    <label class="form-check-label" for="baja">
+                                        Baja
+                                    </label>
+                                </div>
+                            </div>
 
-                    <button type="submit">Registrar rescate</button>
+                            <div class="mb-3">
+                                <label for="descripcion" class="form-label">
+                                    Descripción del estado en que fue encontrado:
+                                </label>
 
-                </form>
-            </article>
-        </section>
+                                <textarea class="form-control"
+                                    id="descripcion" name="descripcion"
+                                    rows="5" required></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-success">
+                                Registrar rescate
+                            </button>
+
+                            <a href="rescates.html" class="btn btn-outline-secondary">
+                                Ver lista de rescates
+                            </a>
+
+                        </form>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
     </main>
 
     <footer>
-        <p>Sistema de Rescate y Adopción Animal - 2026</p>
+        <p class="mb-0">
+            Sistema de Rescate y Adopción Animal - 2026
+        </p>
     </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>
