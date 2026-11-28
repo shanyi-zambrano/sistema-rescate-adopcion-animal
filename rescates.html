@@ -2,75 +2,159 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lista de animales rescatados</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Animales rescatados</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f1f7f2;
+        }
+
+        header {
+            background-color: #198754;
+            color: white;
+            padding: 35px 15px;
+            text-align: center;
+        }
+
+        footer {
+            background-color: #198754;
+            color: white;
+            text-align: center;
+            padding: 18px;
+            margin-top: 40px;
+        }
+
+        .card {
+            border: none;
+            border-radius: 12px;
+        }
+    </style>
 </head>
+
 <body>
 
+    <!-- Encabezado -->
     <header>
-        <h1>Animales rescatados</h1>
-        <p>Registro y seguimiento de los casos de rescate animal.</p>
+        <h1>Sistema de Rescate y Adopción Animal</h1>
+        <p class="mb-0">Registro y seguimiento de animales rescatados</p>
     </header>
 
-    <nav>
-        <ul>
-            <li><a href="index.html">Inicio</a></li>
-            <li><a href="reportar.html">Reportar animal</a></li>
-            <li><a href="rescates.html">Lista de rescates</a></li>
-        </ul>
+    <!-- Menú de navegación -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Rescate Animal</a>
+
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="reportar.html">Reportar animal</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="rescates.html">Lista de rescates</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
     </nav>
 
-    <main>
-        <section>
-            <h2>Listado de rescates</h2>
+    <!-- Contenido principal -->
+    <main class="container my-5">
 
-            <article>
-                <h3>Casos registrados</h3>
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
 
-                <table border="1">
-                    <thead>
-                        <tr>
-                            <th>N.º</th>
-                            <th>Animal</th>
-                            <th>Categoría</th>
-                            <th>Ubicación</th>
-                            <th>Estado</th>
-                        </tr>
-                    </thead>
+                <h2 class="text-success mb-3">Listado de rescates</h2>
 
-                    <tbody>
-                        <tr>
-                            <td>1</td>
-                            <td>Max</td>
-                            <td>Perro</td>
-                            <td>Zona rural</td>
-                            <td>En tratamiento</td>
-                        </tr>
+                <p class="text-secondary">
+                    En esta sección se pueden consultar los casos
+                    de animales que han sido rescatados.
+                </p>
 
-                        <tr>
-                            <td>2</td>
-                            <td>Michi</td>
-                            <td>Gato</td>
-                            <td>Sector central</td>
-                            <td>En adopción</td>
-                        </tr>
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover table-bordered align-middle">
 
-                        <tr>
-                            <td>3</td>
-                            <td>Animal silvestre</td>
-                            <td>Fauna silvestre</td>
-                            <td>Zona rural</td>
-                            <td>Rescatado</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </article>
-        </section>
+                        <thead class="table-success">
+                            <tr>
+                                <th>N.º</th>
+                                <th>Animal</th>
+                                <th>Categoría</th>
+                                <th>Ubicación</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>Max</td>
+                                <td>Perro</td>
+                                <td>Zona rural</td>
+                                <td>
+                                    <span class="badge text-bg-warning">
+                                        En tratamiento
+                                    </span>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>2</td>
+                                <td>Michi</td>
+                                <td>Gato</td>
+                                <td>Sector central</td>
+                                <td>
+                                    <span class="badge text-bg-info">
+                                        En adopción
+                                    </span>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>3</td>
+                                <td>Animal silvestre</td>
+                                <td>Fauna silvestre</td>
+                                <td>Zona rural</td>
+                                <td>
+                                    <span class="badge text-bg-success">
+                                        Rescatado
+                                    </span>
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+                </div>
+
+                <a href="reportar.html" class="btn btn-success mt-3">
+                    Reportar otro animal
+                </a>
+
+            </div>
+        </div>
+
     </main>
 
+    <!-- Pie de página -->
     <footer>
-        <p>Sistema de Rescate y Adopción Animal - 2026</p>
+        <p class="mb-0">
+            Sistema de Rescate y Adopción Animal - 2026
+        </p>
     </footer>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>
